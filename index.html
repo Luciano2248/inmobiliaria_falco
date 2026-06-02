@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inmobiliaria Claudia Falco — Tandil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0f0f0f;
+      --gray-900: #1a1a1a;
+      --gray-700: #3d3d3d;
+      --gray-500: #6b6b6b;
+      --gray-300: #c4c4c4;
+      --gray-100: #f2f2f2;
+      --white: #ffffff;
+      --gold: #b8924a;
+      --gold-light: #d4ab6a;
+      --radius: 4px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--gray-900);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-100);
+      padding: 0 48px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo img {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-logo-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 400;
+      color: var(--black);
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--gray-700);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--white) !important;
+      padding: 9px 22px;
+      border-radius: var(--radius);
+      letter-spacing: 0.06em !important;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--gold-light) !important; color: var(--white) !important; }
+
+    /* HERO */
+    .hero {
+      padding: 100px 48px 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 4vw, 56px);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--black);
+      margin-bottom: 20px;
+    }
+
+    .hero-text h1 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .hero-text p {
+      color: var(--gray-500);
+      font-size: 16px;
+      max-width: 420px;
+      margin-bottom: 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold);
+      color: var(--white);
+      text-decoration: none;
+      padding: 13px 28px;
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover { background: var(--gold-light); }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--gray-300);
+      color: var(--gray-700);
+      text-decoration: none;
+      padding: 13px 28px;
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--gray-100);
+      border: 1px solid var(--gray-100);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .stat {
+      background: var(--white);
+      padding: 28px 24px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      color: var(--black);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--gray-500);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* DIVIDER */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--gray-100);
+      margin: 0 48px;
+    }
+
+    /* SECTION */
+    section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 48px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 48px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 400;
+      color: var(--black);
+    }
+
+    /* FILTER TABS */
+    .filter-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--gray-100);
+      padding: 4px;
+      border-radius: calc(var(--radius) + 2px);
+    }
+
+    .filter-tab {
+      padding: 8px 20px;
+      border: none;
+      background: transparent;
+      border-radius: var(--radius);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gray-500);
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .filter-tab.active {
+      background: var(--white);
+      color: var(--black);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+
+    /* PROPERTY GRID */
+    .properties-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .property-card {
+      border: 1px solid var(--gray-100);
+      border-radius: calc(var(--radius) * 2);
+      overflow: hidden;
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+
+    .property-card:hover {
+      box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+      transform: translateY(-2px);
+    }
+
+    .property-card.hidden { display: none; }
+
+    .card-image {
+      height: 200px;
+      background: var(--gray-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-image svg { opacity: 0.18; }
+
+    .card-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 5px 12px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .badge-alquiler { background: #e8f4fd; color: #1a6fa8; }
+    .badge-venta    { background: #fdf3e8; color: #a86a1a; }
+
+    .card-body { padding: 22px 24px 26px; }
+
+    .card-type {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray-500);
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      font-weight: 400;
+      color: var(--black);
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .card-location {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--gray-500);
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .card-location svg { flex-shrink: 0; }
+
+    .card-features {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-top: 18px;
+      border-top: 1px solid var(--gray-100);
+    }
+
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--gray-700);
+    }
+
+    .card-footer {
+      padding: 16px 24px;
+      background: var(--gray-100);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-cta {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gold);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap 0.2s;
+    }
+
+    .card-cta:hover { gap: 10px; }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .contact-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 400;
+      color: var(--black);
+      margin-bottom: 8px;
+    }
+
+    .contact-info > p {
+      color: var(--gray-500);
+      margin-bottom: 40px;
+      font-size: 15px;
+    }
+
+    .contact-items { display: flex; flex-direction: column; gap: 24px; }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--gray-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-item-text strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 3px;
+      letter-spacing: 0.02em;
+    }
+
+    .contact-item-text span,
+    .contact-item-text a {
+      color: var(--gray-500);
+      font-size: 14px;
+      text-decoration: none;
+      display: block;
+      line-height: 1.5;
+    }
+
+    .contact-item-text a:hover { color: var(--gold); }
+
+    /* WA CARD */
+    .wa-card {
+      background: var(--gray-900);
+      border-radius: calc(var(--radius) * 2);
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .wa-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1.35;
+    }
+
+    .wa-card p {
+      color: var(--gray-300);
+      font-size: 14px;
+    }
+
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #25D366;
+      color: var(--white);
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      transition: background 0.2s;
+      align-self: flex-start;
+    }
+
+    .wa-btn:hover { background: #1ebe5b; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--gray-100);
+      padding: 32px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    footer img { height: 32px; width: auto; }
+
+    .footer-brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--gray-700);
+    }
+
+    footer p {
+      font-size: 12px;
+      color: var(--gray-500);
+      text-align: right;
+    }
+
+    /* FLOATING WA BUTTON */
+    .wa-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 999;
+      width: 56px;
+      height: 56px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(37,211,102,0.45);
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+    }
+
+    .wa-float:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 24px rgba(37,211,102,0.55);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 60px 24px 50px; gap: 48px; }
+      section { padding: 60px 24px; }
+      .divider { margin: 0 24px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      footer { flex-direction: column; gap: 16px; padding: 24px; }
+      footer p { text-align: center; }
+      .section-header { flex-direction: column; gap: 20px; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#inicio" class="nav-logo">
+    <img src="logo.jpg" alt="Inmobiliaria Falco" />
+    <span class="nav-logo-name">Inmobiliaria Falco</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#propiedades">Propiedades</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li>
+      <a href="https://wa.me/5492494650536?text=Hola%2C%20me%20gustar%C3%ADa%20obtener%20m%C3%A1s%20informaci%C3%B3n%20sobre%20una%20propiedad." target="_blank" class="nav-cta">WhatsApp</a>
+    </li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="inicio">
+  <div class="hero">
+    <div class="hero-text">
+      <p class="section-label">Tandil · Buenos Aires</p>
+      <h1>Tu próximo hogar<br />está en <em>buenas manos</em></h1>
+      <p>Asesoramiento profesional en compra, venta y alquiler de propiedades en Tandil y la región.</p>
+      <div class="hero-actions">
+        <a href="#propiedades" class="btn-primary">
+          Ver propiedades
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="https://wa.me/5492494650536?text=Hola%2C%20me%20gustar%C3%ADa%20obtener%20m%C3%A1s%20informaci%C3%B3n." target="_blank" class="btn-outline">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M20.52 3.48A11.93 11.93 0 0012 0C5.37 0 0 5.37 0 12c0 2.11.55 4.16 1.6 5.97L0 24l6.18-1.62A11.93 11.93 0 0012 24c6.63 0 12-5.37 12-12 0-3.2-1.25-6.22-3.48-8.52zM12 22c-1.85 0-3.67-.5-5.25-1.45l-.38-.22-3.9 1.02 1.04-3.8-.24-.39A9.93 9.93 0 012 12c0-5.51 4.49-10 10-10 2.67 0 5.18 1.04 7.07 2.93A9.93 9.93 0 0122 12c0 5.51-4.49 10-10 10zm5.44-7.44c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01s-.52.07-.8.37c-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.27.49 1.7.63.71.22 1.36.19 1.88.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.41-.07-.11-.27-.18-.57-.33z" fill="#25D366"/></svg>
+          Consultar ahora
+        </a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">5+</span>
+        <span class="stat-label">Propiedades</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">Lun–Vie</span>
+        <span class="stat-label">Atención</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">Tandil</span>
+        <span class="stat-label">Ubicación</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider" />
+
+<!-- PROPIEDADES -->
+<section id="propiedades">
+  <div class="section-header">
+    <div>
+      <p class="section-label">Listado actual</p>
+      <h2 class="section-title">Propiedades disponibles</h2>
+    </div>
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="filterProps('todos', this)">Todos</button>
+      <button class="filter-tab" onclick="filterProps('alquiler', this)">Alquiler</button>
+      <button class="filter-tab" onclick="filterProps('venta', this)">Venta</button>
+    </div>
+  </div>
+
+  <div class="properties-grid">
+
+    <!-- Card 1 -->
+    <div class="property-card" data-type="alquiler">
+      <div class="card-image">
+        <span class="card-badge badge-alquiler">Alquiler</span>
+        <svg width="80" height="80" viewBox="0 0 64 64" fill="none"><path d="M10 28L32 10l22 18v24H40V38H24v14H10V28z" stroke="#0f0f0f" stroke-width="2" fill="none"/></svg>
+      </div>
+      <div class="card-body">
+        <p class="card-type">Departamento · 1 dormitorio</p>
+        <h3 class="card-title">Depto con cochera y cocina separada</h3>
+        <p class="card-location">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 119.5 9 2.5 2.5 0 0112 11.5z" fill="currentColor"/></svg>
+          Saavedra al 700, Tandil
+        </p>
+        <div class="card-features">
+          <span class="feature">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="currentColor" stroke-width="1.5"/></svg>
+            1 dorm.
+          </span>
+          <span class="feature">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="2" y="10" width="20" height="10" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M5 10V7a1 1 0 011-1h2a1 1 0 011 1v3" stroke="currentColor" stroke-width="1.5"/></svg>
+            Cochera
+          </span>
+          <span class="feature">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M8 2v4M8 6H4a1 1 0 00-1 1v13h18V7a1 1 0 00-1-1h-4M8 6h8M8 2h8v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            Cocina sep.
+          </span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <a href="https://wa.me/5492494650536?text=Hola%2C%20me%20interesa%20el%20depto%20de%20Saavedra%20al%20700." target="_blank" class="card-cta">
+          Consultar
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="property-card" data-type="alquiler">
+      <div class="card-image">
+        <span class="card-badge badge-alquiler">Alquiler</span>
+        <svg width="80" height="80" viewBox="0 0 64 64" fill="none"><path d="M10 28L32 10l22 18v24H40V38H24v14H10V28z" stroke="#0f0f0f" stroke-width="2" fill="none"/></svg>
+      </div>
+      <div class="card-body">
+        <p class="card-type">Departamento · 1 dormitorio</p>
+        <h3 class="card-title">Depto 1 dormitorio — San Lorenzo</h3>
+        <p class="card-location">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 119.5 9 2.5 2.5 0 0112 11.5z" fill="currentColor"/></svg>
+          San Lorenzo al 500, Tandil
+        </p>
+        <div class="card-features">
+          <span class="feature">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="currentColor" stroke-width="1.5"/></svg>
+            1 dorm.
+          </span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <a href="https://wa.me/5492494650536?text=Hola%2C%20me%20interesa%20el%20depto%20de%20San%20Lorenzo%20al%20500." target="_blank" class="card-cta">
+          Consultar
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="property-card" data-type="alquiler">
+      <div class="card-image">
+        <span class="card-badge badge-alquiler">Alquiler</span>
+        <svg width="80" height="80" viewBox="0 0 64 64" fill="none"><path d="M10 28L32 10l22 18v24H40V38H24v14H10V28z" stroke="#0f0f0f" stroke-width="2" fill="none"/></svg>
+      </div>
+      <div class="card-body">
+        <p class="card-type">Departamento interno · 1 dormitorio</p>
+        <h3 class="card-title">Depto interno zona Belgrano y Rivadavia</h3>
+        <p class="card-location">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 119.5 9 2.5 2.5 0 0112 11.5z" fill="currentColor"/></svg>
+          Belgrano y Rivadavia, Tandil
+        </p>
+        <div class="card-features">
+          <span class="feature">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="currentColor" stroke-width="1.5"/></svg>
+            1 dorm.
+          </span>
+          <span class="feature">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            Interno
+          </span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <a href="https://wa.me/5492494650536?text=Hola%2C%20me%20interesa%20el%20depto%20interno%20zona%20Belgrano%20y%20Rivadavia." target="_blank" class="card-cta">
+          Consultar
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="property-card" data-type="venta">
+      <div class="card-image">
+        <span class="card-badge badge-venta">Venta</span>
+        <svg width="80" height="80" viewBox="0 0 64 64" fill="none"><rect x="12" y="24" width="40" height="30" rx="1" stroke="#0f0f0f" stroke-width="2" fill="none"/><path d="M6 28l26-20 26 20" stroke="#0f0f0f" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="card-body">
+        <p class="card-type">Casa · 2 dormitorios</p>
+        <h3 class="card-title">Casa en venta 2 dormitorios</h3>
+        <p class="card-location">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 119.5 9 2.5 2.5 0 0112 11.5z" fill="currentColor"/></svg>
+          Tandil, Buenos Aires
+        </p>
+        <div class="card-features">
+          <span class="feature">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="currentColor" stroke-width="1.5"/></svg>
+            2 dorm.
+          </span>
+          <span class="feature">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M3 9h18M9 3v18" stroke="currentColor" stroke-width="1.5"/></svg>
+            Casa independiente
+          </span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <a href="https://wa.me/5492494650536?text=Hola%2C%20me%20interesa%20la%20casa%20en%20venta%20de%202%20dormitorios." target="_blank" class="card-cta">
+          Consultar
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="property-card" data-type="venta">
+      <div class="card-image">
+        <span class="card-badge badge-venta">Venta</span>
+        <svg width="80" height="80" viewBox="0 0 80 80" fill="none"><rect x="10" y="36" width="60" height="34" rx="1" stroke="#0f0f0f" stroke-width="2" fill="none"/><path d="M4 40l36-28 36 28" stroke="#0f0f0f" stroke-width="2" stroke-linecap="round"/><rect x="28" y="52" width="10" height="18" stroke="#0f0f0f" stroke-width="1.5" fill="none"/><rect x="46" y="44" width="16" height="10" stroke="#0f0f0f" stroke-width="1.5" fill="none"/></svg>
+      </div>
+      <div class="card-body">
+        <p class="card-type">Casa quinta · Con galpón</p>
+        <h3 class="card-title">Casa quinta con galpón — Villa Leonor</h3>
+        <p class="card-location">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 119.5 9 2.5 2.5 0 0112 11.5z" fill="currentColor"/></svg>
+          Villa Leonor, Tandil
+        </p>
+        <div class="card-features">
+          <span class="feature">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="currentColor" stroke-width="1.5"/></svg>
+            Casa quinta
+          </span>
+          <span class="feature">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="20" height="14" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2" stroke="currentColor" stroke-width="1.5"/></svg>
+            Galpón
+          </span>
+          <span class="feature">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z" stroke="currentColor" stroke-width="1.5"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20" stroke="currentColor" stroke-width="1.5"/></svg>
+            Terreno amplio
+          </span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <a href="https://wa.me/5492494650536?text=Hola%2C%20me%20interesa%20la%20casa%20quinta%20con%20galp%C3%B3n%20en%20Villa%20Leonor." target="_blank" class="card-cta">
+          Consultar
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <p class="section-label">Estamos para ayudarte</p>
+      <h3>Ponete en<br />contacto con nosotros</h3>
+      <p>Respondemos todas las consultas a la brevedad durante nuestro horario de atención.</p>
+      <div class="contact-items">
+
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 119.5 9 2.5 2.5 0 0112 11.5z" fill="#b8924a"/></svg>
+          </div>
+          <div class="contact-item-text">
+            <strong>Dirección</strong>
+            <a href="https://www.google.com/maps/search/San+Martín+109+Tandil+Buenos+Aires" target="_blank">San Martín 109, B7000<br />Tandil, Buenos Aires</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20.52 3.48A11.93 11.93 0 0012 0C5.37 0 0 5.37 0 12c0 2.11.55 4.16 1.6 5.97L0 24l6.18-1.62A11.93 11.93 0 0012 24c6.63 0 12-5.37 12-12 0-3.2-1.25-6.22-3.48-8.52z" fill="#25D366"/></svg>
+          </div>
+          <div class="contact-item-text">
+            <strong>WhatsApp</strong>
+            <a href="https://wa.me/5492494650536" target="_blank">+54 9 2494 65-0536</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#b8924a" stroke-width="1.5"/><path d="M12 7v5l3 3" stroke="#b8924a" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <div class="contact-item-text">
+            <strong>Horario de atención</strong>
+            <span>Lunes a Viernes</span>
+            <span>9:00 — 17:00 hs</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="wa-card">
+      <p class="section-label" style="color: #b8924a;">¿Listo para consultar?</p>
+      <h4>Escribinos directamente<br />por WhatsApp</h4>
+      <p>Nuestro equipo está disponible para responder tus dudas sobre cualquier propiedad.</p>
+      <a href="https://wa.me/5492494650536?text=Hola%2C%20me%20gustar%C3%ADa%20obtener%20informaci%C3%B3n%20sobre%20una%20propiedad." target="_blank" class="wa-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M20.52 3.48A11.93 11.93 0 0012 0C5.37 0 0 5.37 0 12c0 2.11.55 4.16 1.6 5.97L0 24l6.18-1.62A11.93 11.93 0 0012 24c6.63 0 12-5.37 12-12 0-3.2-1.25-6.22-3.48-8.52z"/></svg>
+        Abrir WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <img src="logo.jpg" alt="Inmobiliaria Falco" />
+    <span class="footer-brand-name">Inmobiliaria Falco</span>
+  </div>
+  <p>© 2026 Inmobiliaria Claudia Falco<br />San Martín 109, Tandil · Buenos Aires</p>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/5492494650536?text=Hola%2C%20me%20gustar%C3%ADa%20obtener%20informaci%C3%B3n%20sobre%20una%20propiedad." target="_blank" class="wa-float" title="Consultanos por WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M20.52 3.48A11.93 11.93 0 0012 0C5.37 0 0 5.37 0 12c0 2.11.55 4.16 1.6 5.97L0 24l6.18-1.62A11.93 11.93 0 0012 24c6.63 0 12-5.37 12-12 0-3.2-1.25-6.22-3.48-8.52zM12 22c-1.85 0-3.67-.5-5.25-1.45l-.38-.22-3.9 1.02 1.04-3.8-.24-.39A9.93 9.93 0 012 12c0-5.51 4.49-10 10-10 2.67 0 5.18 1.04 7.07 2.93A9.93 9.93 0 0122 12c0 5.51-4.49 10-10 10zm5.44-7.44c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01s-.52.07-.8.37c-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.27.49 1.7.63.71.22 1.36.19 1.88.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.41-.07-.11-.27-.18-.57-.33z"/></svg>
+</a>
+
+<script>
+  function filterProps(type, btn) {
+    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.property-card').forEach(card => {
+      if (type === 'todos' || card.dataset.type === type) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
